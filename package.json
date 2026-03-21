@@ -1,8 +1,13 @@
 {
   "name": "canvaslmsextension",
   "displayName": "CanvasLMSExtension",
-  "description": "Adding canvas so you can submit your assignments in VS Cod",
+  "description": "Adding canvas so you can submit your assignments in VS Code",
   "version": "0.0.1",
+  "publisher": "theKnightedEgg",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theKnightedEgg/canvaslmsextension"
+  },
   "engines": {
     "vscode": "^1.104.0"
   },
@@ -12,12 +17,24 @@
   "activationEvents": [],
   "main": "./out/extension.js",
   "contributes": {
-    "commands": [
-      {
-        "command": "canvaslmsextension.helloWorld",
-        "title": "Hello World"
-      }
-    ]
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "canvas-sidebar",
+          "title": "Canvas Submitter",
+          "icon": "resources/icon.png"
+        }
+      ]
+    },
+    "views": {
+      "canvas-sidebar": [
+        {
+          "id": "canvasView",
+          "name": "Canvas",
+          "type": "webview"
+        }
+      ]
+    }
   },
   "scripts": {
     "vscode:prepublish": "npm run compile",

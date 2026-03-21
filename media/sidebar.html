@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Canvas Submitter</title>
+  </head>
+  <body>
+    <h3>Canvas Submitter</h3>
+
+    <label for="password">Token: </label>
+    <input type="password" id="token" placeholder="Canvas API Token" />
+    <button id="saveButton">Save</button>
+    <button id="resetButton">Reset</button>
+    <p id="tokenMessage"></p>
+
+    <label for="courseSelect">Class Selection: </label>
+    <select name="courseSelect" id="courseSelect">
+      <option>-- Load Courses --</option>
+    </select>
+    <button id="courseLoadButton">Reload Courses</button>
+    <p id="courseSelectMessage"></p>
+
+    <label for="assignmentSelect">Assignment Selection: </label>
+    <select name="assignmentSelect" id="assignmentSelect">
+      <option>-- Load Assignments --</option>
+    </select>
+    <p id="assignmentMessage"></p>
+
+    <script>
+      const vscode = acquireVsCodeApi();
+    </script>
+    <script src="{{scriptUri}}"></script>
+  </body>
+</html>
